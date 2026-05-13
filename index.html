@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SpyderParker — Hexapod Dashboard</title>
+  <title>SpyderParker — Dashboard</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Background overlay -->
   <div class="bg-overlay"></div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toastContainer"></div>
 
   <div class="page-wrapper">
 
@@ -27,6 +29,12 @@
         </div>
       </div>
     </header>
+
+    <!-- Nav -->
+    <nav class="site-nav">
+      <a href="index.html" class="nav-link nav-link--active">📊 Dashboard</a>
+      <a href="about.html" class="nav-link">👥 About Us</a>
+    </nav>
 
     <!-- Main dashboard grid -->
     <main class="dashboard">
@@ -74,9 +82,7 @@
               <span class="led-hex" id="ledHex">#——</span>
             </div>
           </div>
-          <div class="led-palette" id="ledPalette">
-            <!-- Dynamic palette swatches filled by JS -->
-          </div>
+          <div class="led-palette" id="ledPalette"></div>
           <p class="card-meta">Raw value: <span id="ledRaw">—</span></p>
         </div>
       </section>
@@ -146,44 +152,45 @@
         </div>
       </section>
 
-      <!-- Stats strip -->
-      <section class="card card--stats">
+      <!-- Telemetry graph card -->
+      <section class="card card--telemetry">
         <div class="card-header">
-          <span class="card-icon">📊</span>
-          <h2 class="card-title">Telemetry</h2>
+          <span class="card-icon">📈</span>
+          <h2 class="card-title">Distance History</h2>
+          <div class="graph-stats">
+            <span class="gstat"><span class="gstat-label">MIN</span><span class="gstat-val" id="statMin">—</span><span class="gstat-unit">cm</span></span>
+            <span class="gstat"><span class="gstat-label">MAX</span><span class="gstat-val" id="statMax">—</span><span class="gstat-unit">cm</span></span>
+            <span class="gstat"><span class="gstat-label">AVG</span><span class="gstat-val" id="statAvg">—</span><span class="gstat-unit">cm</span></span>
+            <span class="gstat"><span class="gstat-label">PTS</span><span class="gstat-val" id="statCount">0</span></span>
+          </div>
         </div>
-        <div class="card-body stats-body">
-          <div class="stat-box">
-            <span class="stat-label">Min Distance</span>
-            <span class="stat-value" id="statMin">—</span>
-            <span class="stat-unit">cm</span>
+        <div class="card-body graph-body">
+          <canvas class="graph-canvas" id="distanceGraph"></canvas>
+          <p class="card-meta">Polling every <span id="statInterval">15</span>s · from session start</p>
+        </div>
+      </section>
+
+      <!-- Battery graph card -->
+      <section class="card card--battery">
+        <div class="card-header">
+          <span class="card-icon">🔋</span>
+          <h2 class="card-title">Battery</h2>
+          <span class="battery-pct-badge" id="batteryBadge">—%</span>
+        </div>
+        <div class="card-body graph-body">
+          <canvas class="graph-canvas" id="batteryGraph"></canvas>
+          <div class="battery-zone-legend">
+            <span class="bz-dot" style="background:#4ade80;"></span><span>Safe (&gt;50%)</span>
+            <span class="bz-dot" style="background:#fb923c;"></span><span>Low (20–50%)</span>
+            <span class="bz-dot" style="background:#f43f5e;"></span><span>Critical (&lt;20%)</span>
           </div>
-          <div class="stat-box">
-            <span class="stat-label">Max Distance</span>
-            <span class="stat-value" id="statMax">—</span>
-            <span class="stat-unit">cm</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-label">Avg Distance</span>
-            <span class="stat-value" id="statAvg">—</span>
-            <span class="stat-unit">cm</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-label">Readings</span>
-            <span class="stat-value" id="statCount">0</span>
-            <span class="stat-unit">pts</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-label">Refresh</span>
-            <span class="stat-value" id="statInterval">15</span>
-            <span class="stat-unit">sec</span>
-          </div>
+          <p class="card-meta">Last reading: <span id="batteryTime">—</span></p>
         </div>
       </section>
 
     </main>
 
-    <!-- Config banner (shown until user sets keys) -->
+    <!-- Config banner -->
     <div class="config-banner" id="configBanner">
       <span class="config-icon">⚙️</span>
       <span>Configure your ThingSpeak <strong>Channel ID</strong> and <strong>Read API Key</strong> in <code>app.js</code> to stream live data.</span>
