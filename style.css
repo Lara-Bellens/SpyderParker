@@ -156,9 +156,17 @@ a:hover { color: var(--neon-pink); text-shadow: var(--glow-text-pink); }
 .site-nav {
   display: flex;
   gap: 0.4rem;
-  padding: 0.7rem 0;
+  padding: 0.6rem 1.5rem;
   border-bottom: 1px solid var(--card-border);
   margin-bottom: 1.4rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(6, 15, 23, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  margin-left: -1.5rem;
+  margin-right: -1.5rem;
 }
 
 .nav-link {
