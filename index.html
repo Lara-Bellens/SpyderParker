@@ -1,217 +1,263 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SpyderParker — Dashboard</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SpyderParker — Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-overlay"></div>
+    <div class="toast-container" id="toastContainer"></div>
 
-  <div class="bg-overlay"></div>
-  <div class="toast-container" id="toastContainer"></div>
-
-  <div class="page-wrapper">
-
-    <header class="site-header">
-      <div class="header-inner">
-        <div class="logo-block">
-          <svg class="logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <ellipse cx="12" cy="12" rx="2.5" ry="3"/>
-            <path d="M9.5 10 L5 7 L3 4"/><path d="M9.5 12 L4 12 L2 11"/>
-            <path d="M9.5 14 L5 17 L3 20"/><path d="M14.5 10 L19 7 L21 4"/>
-            <path d="M14.5 12 L20 12 L22 11"/><path d="M14.5 14 L19 17 L21 20"/>
-          </svg>
-          <h1 class="site-title">SpyderParker</h1>
+    <div class="page-wrapper">
+      <header class="site-header">
+        <div class="header-inner">
+          <div class="logo-block">
+            <h1 class="site-title">🕷 SpyderParker</h1>
+          </div>
+          <p class="site-subtitle">Freenove Hexapod · Live Dashboard</p>
+          <div class="status-pill" id="connectionStatus">
+            <span class="status-dot"></span>
+            <span class="status-label">Connecting…</span>
+          </div>
         </div>
-        <p class="site-subtitle">Freenove Hexapod · Live Dashboard</p>
-        <div class="status-pill" id="connectionStatus">
-          <span class="status-dot"></span>
-          <span class="status-label">Connecting…</span>
-        </div>
+      </header>
+
+      <nav class="site-nav">
+        <a href="index.html" class="nav-link nav-link--active">
+          <i data-feather="layout"></i> Dashboard
+        </a>
+        <a href="about.html" class="nav-link">
+          <i data-feather="users"></i> About Us
+        </a>
+      </nav>
+
+      <main class="dashboard">
+        <!-- Distance card -->
+        <section class="card card--distance">
+          <div class="card-header">
+            <span class="card-icon"><i data-feather="radio"></i></span>
+            <h2 class="card-title">Proximity Sensor</h2>
+          </div>
+          <div class="card-body">
+            <div class="gauge-wrapper">
+              <svg class="gauge-svg" viewBox="0 0 200 120">
+                <path
+                  class="gauge-track"
+                  d="M20,110 A90,90 0 0,1 180,110"
+                  fill="none"
+                  stroke-width="14"
+                  stroke-linecap="round"
+                />
+                <path
+                  class="gauge-fill"
+                  id="gaugeFill"
+                  d="M20,110 A90,90 0 0,1 180,110"
+                  fill="none"
+                  stroke-width="14"
+                  stroke-linecap="round"
+                  stroke-dasharray="283"
+                  stroke-dashoffset="283"
+                />
+              </svg>
+              <div class="gauge-center">
+                <span class="gauge-value" id="distanceValue">—</span>
+                <span class="gauge-unit">cm</span>
+              </div>
+            </div>
+            <div class="distance-bar-wrap">
+              <div class="distance-bar">
+                <div class="distance-bar-fill" id="distanceBar"></div>
+              </div>
+              <div class="distance-labels">
+                <span>0</span><span>50</span><span>100+ cm</span>
+              </div>
+            </div>
+            <p class="card-meta">
+              Last updated: <span id="distanceTime">—</span>
+            </p>
+          </div>
+        </section>
+
+        <!-- LED card -->
+        <section class="card card--led">
+          <div class="card-header">
+            <span class="card-icon"><i data-feather="zap"></i></span>
+            <h2 class="card-title">LED Status</h2>
+          </div>
+          <div class="card-body">
+            <div class="led-display">
+              <div class="led-orb" id="ledOrb"></div>
+              <div class="led-info">
+                <span class="led-name" id="ledColorName">Unknown</span>
+                <span class="led-hex" id="ledHex">#——</span>
+              </div>
+            </div>
+            <div class="led-palette" id="ledPalette"></div>
+            <p class="card-meta">Raw value: <span id="ledRaw">—</span></p>
+          </div>
+        </section>
+
+        <!-- Camera card -->
+        <section class="card card--camera">
+          <div class="card-header">
+            <span class="card-icon"><i data-feather="camera"></i></span>
+            <h2 class="card-title">Camera Feed</h2>
+          </div>
+          <div class="card-body camera-body">
+            <div class="camera-frame">
+              <img
+                class="camera-img"
+                id="cameraImg"
+                src="https://placehold.co/640x360/0b2531/a0d2e9?text=No+Feed"
+                alt="Camera feed"
+              />
+              <div class="camera-overlay">
+                <span class="crosshair top-left"></span>
+                <span class="crosshair top-right"></span>
+                <span class="crosshair bottom-left"></span>
+                <span class="crosshair bottom-right"></span>
+              </div>
+              <div class="camera-badge" id="cameraBadge">LIVE</div>
+            </div>
+            <p class="card-meta">
+              Frame updated: <span id="cameraTime">—</span>
+            </p>
+          </div>
+        </section>
+
+        <!-- Robot info card -->
+        <section class="card card--info">
+          <div class="card-header">
+            <span class="card-icon"><i data-feather="cpu"></i></span>
+            <h2 class="card-title">About SpyderParker</h2>
+          </div>
+          <div class="card-body info-body">
+            <div class="info-grid">
+              <div class="info-item">
+                <span class="info-label">Model</span>
+                <span class="info-value">Freenove Hexapod</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Legs</span>
+                <span class="info-value">6 × 3-DOF</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Controller</span>
+                <span class="info-value">Raspberry Pi</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Sensors</span>
+                <span class="info-value">Ultrasonic · RGB LED · Camera</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Connectivity</span>
+                <span class="info-value">Wi-Fi · ThingSpeak IoT</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Gaits</span>
+                <span class="info-value">Wave · Ripple · Tripod</span>
+              </div>
+            </div>
+            <p class="info-desc">
+              SpyderParker is a six-legged hexapod robot capable of autonomous
+              navigation, obstacle detection, and real-time telemetry streaming
+              to the cloud via ThingSpeak. It features an onboard camera,
+              ultrasonic distance sensor, and RGB status LED.
+            </p>
+          </div>
+        </section>
+
+        <!-- Telemetry graph card -->
+        <section class="card card--telemetry">
+          <div class="card-header">
+            <span class="card-icon"><i data-feather="trending-up"></i></span>
+            <h2 class="card-title">Distance History</h2>
+            <div class="graph-stats">
+              <span class="gstat"
+                ><span class="gstat-label">MIN</span
+                ><span class="gstat-val" id="statMin">—</span
+                ><span class="gstat-unit">cm</span></span
+              >
+              <span class="gstat"
+                ><span class="gstat-label">MAX</span
+                ><span class="gstat-val" id="statMax">—</span
+                ><span class="gstat-unit">cm</span></span
+              >
+              <span class="gstat"
+                ><span class="gstat-label">AVG</span
+                ><span class="gstat-val" id="statAvg">—</span
+                ><span class="gstat-unit">cm</span></span
+              >
+              <span class="gstat"
+                ><span class="gstat-label">PTS</span
+                ><span class="gstat-val" id="statCount">0</span></span
+              >
+            </div>
+          </div>
+          <div class="card-body graph-body">
+            <canvas class="graph-canvas" id="distanceGraph"></canvas>
+            <p class="card-meta">
+              Polling every <span id="statInterval">15</span>s · from session
+              start
+            </p>
+          </div>
+        </section>
+
+        <!-- Battery graph card -->
+        <section class="card card--battery">
+          <div class="card-header">
+            <span class="card-icon"><i data-feather="battery"></i></span>
+            <h2 class="card-title">Battery</h2>
+            <span class="battery-pct-badge" id="batteryBadge">—%</span>
+          </div>
+          <div class="card-body graph-body">
+            <canvas class="graph-canvas" id="batteryGraph"></canvas>
+            <div class="battery-zone-legend">
+              <span class="bz-dot" style="background: #4ade80"></span
+              ><span>Safe (&gt;50%)</span>
+              <span class="bz-dot" style="background: #fb923c"></span
+              ><span>Low (20–50%)</span>
+              <span class="bz-dot" style="background: #f43f5e"></span
+              ><span>Critical (&lt;20%)</span>
+            </div>
+            <p class="card-meta">
+              Last reading: <span id="batteryTime">—</span>
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <div class="config-banner" id="configBanner">
+        <i data-feather="settings" class="config-icon-svg"></i>
+        <span
+          >Configure your ThingSpeak <strong>Channel ID</strong> and
+          <strong>Read API Key</strong> in <code>app.js</code> to stream live
+          data.</span
+        >
+        <button
+          class="config-close"
+          onclick="document.getElementById('configBanner').style.display='none'"
+        >
+          <i data-feather="x"></i>
+        </button>
       </div>
-    </header>
 
-    <nav class="site-nav">
-      <a href="index.html" class="nav-link nav-link--active">
-        <i data-feather="layout"></i> Dashboard
-      </a>
-      <a href="about.html" class="nav-link">
-        <i data-feather="users"></i> About Us
-      </a>
-    </nav>
-
-    <main class="dashboard">
-
-      <!-- Distance card -->
-      <section class="card card--distance">
-        <div class="card-header">
-          <span class="card-icon"><i data-feather="radio"></i></span>
-          <h2 class="card-title">Proximity Sensor</h2>
-        </div>
-        <div class="card-body">
-          <div class="gauge-wrapper">
-            <svg class="gauge-svg" viewBox="0 0 200 120">
-              <path class="gauge-track" d="M20,110 A90,90 0 0,1 180,110" fill="none" stroke-width="14" stroke-linecap="round"/>
-              <path class="gauge-fill" id="gaugeFill" d="M20,110 A90,90 0 0,1 180,110" fill="none" stroke-width="14" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283"/>
-            </svg>
-            <div class="gauge-center">
-              <span class="gauge-value" id="distanceValue">—</span>
-              <span class="gauge-unit">cm</span>
-            </div>
-          </div>
-          <div class="distance-bar-wrap">
-            <div class="distance-bar">
-              <div class="distance-bar-fill" id="distanceBar"></div>
-            </div>
-            <div class="distance-labels">
-              <span>0</span><span>50</span><span>100+ cm</span>
-            </div>
-          </div>
-          <p class="card-meta">Last updated: <span id="distanceTime">—</span></p>
-        </div>
-      </section>
-
-      <!-- LED card -->
-      <section class="card card--led">
-        <div class="card-header">
-          <span class="card-icon"><i data-feather="zap"></i></span>
-          <h2 class="card-title">LED Status</h2>
-        </div>
-        <div class="card-body">
-          <div class="led-display">
-            <div class="led-orb" id="ledOrb"></div>
-            <div class="led-info">
-              <span class="led-name" id="ledColorName">Unknown</span>
-              <span class="led-hex" id="ledHex">#——</span>
-            </div>
-          </div>
-          <div class="led-palette" id="ledPalette"></div>
-          <p class="card-meta">Raw value: <span id="ledRaw">—</span></p>
-        </div>
-      </section>
-
-      <!-- Camera card -->
-      <section class="card card--camera">
-        <div class="card-header">
-          <span class="card-icon"><i data-feather="camera"></i></span>
-          <h2 class="card-title">Camera Feed</h2>
-        </div>
-        <div class="card-body camera-body">
-          <div class="camera-frame">
-            <img class="camera-img" id="cameraImg"
-              src="https://placehold.co/640x360/0b2531/a0d2e9?text=No+Feed"
-              alt="Camera feed" />
-            <div class="camera-overlay">
-              <span class="crosshair top-left"></span>
-              <span class="crosshair top-right"></span>
-              <span class="crosshair bottom-left"></span>
-              <span class="crosshair bottom-right"></span>
-            </div>
-            <div class="camera-badge" id="cameraBadge">LIVE</div>
-          </div>
-          <p class="card-meta">Frame updated: <span id="cameraTime">—</span></p>
-        </div>
-      </section>
-
-      <!-- Robot info card -->
-      <section class="card card--info">
-        <div class="card-header">
-          <span class="card-icon"><i data-feather="cpu"></i></span>
-          <h2 class="card-title">About SpyderParker</h2>
-        </div>
-        <div class="card-body info-body">
-          <div class="info-grid">
-            <div class="info-item">
-              <span class="info-label">Model</span>
-              <span class="info-value">Freenove Hexapod</span>
-            </div>
-            <div class="info-item">
-              <span class="info-label">Legs</span>
-              <span class="info-value">6 × 3-DOF</span>
-            </div>
-            <div class="info-item">
-              <span class="info-label">Controller</span>
-              <span class="info-value">Raspberry Pi</span>
-            </div>
-            <div class="info-item">
-              <span class="info-label">Sensors</span>
-              <span class="info-value">Ultrasonic · RGB LED · Camera</span>
-            </div>
-            <div class="info-item">
-              <span class="info-label">Connectivity</span>
-              <span class="info-value">Wi-Fi · ThingSpeak IoT</span>
-            </div>
-            <div class="info-item">
-              <span class="info-label">Gaits</span>
-              <span class="info-value">Wave · Ripple · Tripod</span>
-            </div>
-          </div>
-          <p class="info-desc">
-            SpyderParker is a six-legged hexapod robot capable of autonomous
-            navigation, obstacle detection, and real-time telemetry streaming
-            to the cloud via ThingSpeak. It features an onboard camera,
-            ultrasonic distance sensor, and RGB status LED.
-          </p>
-        </div>
-      </section>
-
-      <!-- Telemetry graph card -->
-      <section class="card card--telemetry">
-        <div class="card-header">
-          <span class="card-icon"><i data-feather="trending-up"></i></span>
-          <h2 class="card-title">Distance History</h2>
-          <div class="graph-stats">
-            <span class="gstat"><span class="gstat-label">MIN</span><span class="gstat-val" id="statMin">—</span><span class="gstat-unit">cm</span></span>
-            <span class="gstat"><span class="gstat-label">MAX</span><span class="gstat-val" id="statMax">—</span><span class="gstat-unit">cm</span></span>
-            <span class="gstat"><span class="gstat-label">AVG</span><span class="gstat-val" id="statAvg">—</span><span class="gstat-unit">cm</span></span>
-            <span class="gstat"><span class="gstat-label">PTS</span><span class="gstat-val" id="statCount">0</span></span>
-          </div>
-        </div>
-        <div class="card-body graph-body">
-          <canvas class="graph-canvas" id="distanceGraph"></canvas>
-          <p class="card-meta">Polling every <span id="statInterval">15</span>s · from session start</p>
-        </div>
-      </section>
-
-      <!-- Battery graph card -->
-      <section class="card card--battery">
-        <div class="card-header">
-          <span class="card-icon"><i data-feather="battery"></i></span>
-          <h2 class="card-title">Battery</h2>
-          <span class="battery-pct-badge" id="batteryBadge">—%</span>
-        </div>
-        <div class="card-body graph-body">
-          <canvas class="graph-canvas" id="batteryGraph"></canvas>
-          <div class="battery-zone-legend">
-            <span class="bz-dot" style="background:#4ade80;"></span><span>Safe (&gt;50%)</span>
-            <span class="bz-dot" style="background:#fb923c;"></span><span>Low (20–50%)</span>
-            <span class="bz-dot" style="background:#f43f5e;"></span><span>Critical (&lt;20%)</span>
-          </div>
-          <p class="card-meta">Last reading: <span id="batteryTime">—</span></p>
-        </div>
-      </section>
-
-    </main>
-
-    <div class="config-banner" id="configBanner">
-      <i data-feather="settings" class="config-icon-svg"></i>
-      <span>Configure your ThingSpeak <strong>Channel ID</strong> and <strong>Read API Key</strong> in <code>app.js</code> to stream live data.</span>
-      <button class="config-close" onclick="document.getElementById('configBanner').style.display='none'">
-        <i data-feather="x"></i>
-      </button>
+      <footer class="site-footer">
+        <span
+          >SpyderParker · Powered by
+          <a href="https://thingspeak.com" target="_blank">ThingSpeak</a></span
+        >
+        <span class="footer-dot">·</span>
+        <span id="footerTime"></span>
+      </footer>
     </div>
 
-    <footer class="site-footer">
-      <span>SpyderParker · Powered by <a href="https://thingspeak.com" target="_blank">ThingSpeak</a></span>
-      <span class="footer-dot">·</span>
-      <span id="footerTime"></span>
-    </footer>
-
-  </div>
-
-  <script src="https://unpkg.com/feather-icons"></script>
-  <script src="app.js"></script>
-  <script>feather.replace({ width: '1em', height: '1em', 'stroke-width': 1.5 });</script>
-</body>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="app.js"></script>
+    <script>
+      feather.replace({ width: "1em", height: "1em", "stroke-width": 1.5 });
+    </script>
+  </body>
 </html>

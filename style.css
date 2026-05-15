@@ -117,8 +117,8 @@ a:hover { color: var(--neon-pink); text-shadow: var(--glow-text-pink); }
 }
 
 .logo-svg {
-  width: 2rem;
-  height: 2rem;
+  width: 3rem;
+  height: 3rem;
   color: var(--neon-light-green);
   filter: drop-shadow(0 0 6px var(--neon-light-green-glow));
   flex-shrink: 0;
@@ -183,7 +183,7 @@ a:hover { color: var(--neon-pink); text-shadow: var(--glow-text-pink); }
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(6, 15, 23, 0.88);
+  background: transparent;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   margin-left: -1.5rem;
@@ -201,7 +201,6 @@ a:hover { color: var(--neon-pink); text-shadow: var(--glow-text-pink); }
   letter-spacing: 0.06em;
   color: rgba(160,210,233,0.65);
   text-shadow: none;
-  transition: color 0.2s, border-color 0.2s, background 0.2s;
 }
 
 .nav-link:hover {
@@ -772,7 +771,7 @@ body::after {
 }
 
 .team-card {
-  background: var(--card-bg);
+  background: color-mix(in srgb, var(--avatar-color, var(--neon-cyan)) 10%, transparent);
   border: 1px solid var(--avatar-color, var(--card-border));
   box-shadow: 0 0 16px var(--avatar-glow, transparent);
   border-radius: 10px;
@@ -866,16 +865,16 @@ body::after {
   font-weight: 400;
   color: var(--neon-pink);
   text-shadow: var(--glow-text-pink) !important;
+  filter: drop-shadow(0px 0px 3px var(--neon-pink-glow));
+  box-shadow: none !important;
   letter-spacing: 0.08em;
 }
 
 .project-block-text {
   font-size: 0.8rem;
-  line-height: 1.7;
-  color: rgba(180,230,180,0.65);
+  color: rgba(180,230,180,0.75);
 }
 .project-block-text em  { color: var(--neon-cyan); font-style: normal; }
-.project-block-text strong { color: var(--neon-light-green); text-shadow: var(--glow-text-green); }
 
 .project-specs {
   display: grid;

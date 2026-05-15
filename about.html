@@ -1,214 +1,241 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SpyderParker — About Us</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SpyderParker — About Us</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-overlay"></div>
 
-  <div class="bg-overlay"></div>
-
-  <div class="page-wrapper">
-
-    <header class="site-header">
-      <div class="header-inner">
-        <div class="logo-block">
-          <svg class="logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <ellipse cx="12" cy="12" rx="2.5" ry="3"/>
-            <path d="M9.5 10 L5 7 L3 4"/><path d="M9.5 12 L4 12 L2 11"/>
-            <path d="M9.5 14 L5 17 L3 20"/><path d="M14.5 10 L19 7 L21 4"/>
-            <path d="M14.5 12 L20 12 L22 11"/><path d="M14.5 14 L19 17 L21 20"/>
-          </svg>
-          <h1 class="site-title">SpyderParker</h1>
+    <div class="page-wrapper">
+      <header class="site-header">
+        <div class="header-inner">
+          <div class="logo-block">
+            <h1 class="site-title">🕷 SpyderParker</h1>
+          </div>
+          <p class="site-subtitle">Freenove Hexapod · Live Dashboard</p>
         </div>
-        <p class="site-subtitle">Freenove Hexapod · Live Dashboard</p>
-      </div>
-    </header>
+      </header>
 
-    <nav class="site-nav">
-      <a href="index.html" class="nav-link">
-        <i data-feather="layout"></i> Dashboard
-      </a>
-      <a href="about.html" class="nav-link nav-link--active">
-        <i data-feather="users"></i> About Us
-      </a>
-    </nav>
+      <nav class="site-nav">
+        <a href="index.html" class="nav-link">
+          <i data-feather="layout"></i> Dashboard
+        </a>
+        <a href="about.html" class="nav-link nav-link--active">
+          <i data-feather="users"></i> About Us
+        </a>
+      </nav>
 
-    <main class="about-page">
+      <main class="about-page">
+        <!-- Hero -->
+        <section class="about-hero card">
+          <div class="card-body about-hero-body">
+            <div class="about-hero-text">
+              <h2 class="about-hero-title">Meet the Team</h2>
+              <p class="about-hero-sub">
+                We are four first-year students at
+                <span class="highlight-green">Thomas More Geel</span>, building
+                SpyderParker as part of our
+                <span class="highlight-pink">Internet of Things</span> course.
+                The project connects a Freenove hexapod robot to the cloud,
+                streaming live sensor data to this dashboard via ThingSpeak.
+              </p>
+            </div>
+            <div class="about-hero-badge">
+              <div class="logo-block w-[20px]">🕷</div>
+              <span class="badge-course">IoT · Thomas More Geel</span>
+              <span class="badge-year">First Year · 2024–2025</span>
+            </div>
+          </div>
+        </section>
 
-      <!-- Hero -->
-      <section class="about-hero card">
-        <div class="card-body about-hero-body">
-          <div class="about-hero-text">
-            <h2 class="about-hero-title">Meet the Team</h2>
-            <p class="about-hero-sub">
-              We are four first-year students at
-              <span class="highlight-green">Thomas More Geel</span>, building
-              SpyderParker as part of our
-              <span class="highlight-pink">Internet of Things</span> course.
-              The project connects a Freenove hexapod robot to the cloud,
-              streaming live sensor data to this dashboard via ThingSpeak.
-            </p>
+        <!-- Team cards -->
+        <section class="team-grid">
+          <div
+            class="team-card"
+            style="
+              --avatar-color: rgb(180, 230, 180);
+              --avatar-glow: rgba(180, 238, 180, 0.5);
+            "
+          >
+            <div class="team-avatar">
+              <span class="avatar-letter">LL</span>
+            </div>
+            <div class="team-info">
+              <h3 class="team-name">Laura Lee</h3>
+              <span class="team-role">Team Member</span>
+              <p class="team-desc">
+                Passionate about robotics and embedded systems. Contributed to
+                the robot's sensor integration and ThingSpeak data pipeline.
+              </p>
+            </div>
+            <div class="team-tag-row">
+              <span class="team-tag">Sensors</span>
+              <span class="team-tag">ThingSpeak</span>
+            </div>
           </div>
-          <div class="about-hero-badge">
-            <svg class="spider-big-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-              <ellipse cx="12" cy="12" rx="2.5" ry="3"/>
-              <path d="M9.5 10 L5 7 L3 4"/><path d="M9.5 12 L4 12 L2 11"/>
-              <path d="M9.5 14 L5 17 L3 20"/><path d="M14.5 10 L19 7 L21 4"/>
-              <path d="M14.5 12 L20 12 L22 11"/><path d="M14.5 14 L19 17 L21 20"/>
-            </svg>
-            <span class="badge-course">IoT · Thomas More Geel</span>
-            <span class="badge-year">First Year · 2024–2025</span>
-          </div>
-        </div>
-      </section>
 
-      <!-- Team cards -->
-      <section class="team-grid">
+          <div
+            class="team-card"
+            style="
+              --avatar-color: rgb(230, 166, 255);
+              --avatar-glow: rgba(212, 120, 255, 0.5);
+            "
+          >
+            <div class="team-avatar">
+              <span class="avatar-letter">M</span>
+            </div>
+            <div class="team-info">
+              <h3 class="team-name">Maria</h3>
+              <span class="team-role">Team Member</span>
+              <p class="team-desc">
+                Focused on the dashboard interface and user experience, making
+                sure the live data is clear and visually engaging.
+              </p>
+            </div>
+            <div class="team-tag-row">
+              <span class="team-tag">UI/UX</span>
+              <span class="team-tag">Frontend</span>
+            </div>
+          </div>
 
-        <div class="team-card" style="--avatar-color: rgb(180, 230, 180); --avatar-glow: rgba(180, 238, 180, 0.5);">
-          <div class="team-avatar">
-            <span class="avatar-letter">LL</span>
+          <div
+            class="team-card"
+            style="
+              --avatar-color: #a0d2e9;
+              --avatar-glow: rgba(64, 118, 143, 0.5);
+            "
+          >
+            <div class="team-avatar">
+              <span class="avatar-letter">Z</span>
+            </div>
+            <div class="team-info">
+              <h3 class="team-name">Zain</h3>
+              <span class="team-role">Team Member</span>
+              <p class="team-desc">
+                Worked on the Raspberry Pi control software and the robot's
+                wireless communication setup and network configuration.
+              </p>
+            </div>
+            <div class="team-tag-row">
+              <span class="team-tag">Raspberry Pi</span>
+              <span class="team-tag">Networking</span>
+            </div>
           </div>
-          <div class="team-info">
-            <h3 class="team-name">Laura Lee</h3>
-            <span class="team-role">Team Member</span>
-            <p class="team-desc">
-              Passionate about robotics and embedded systems. Contributed to
-              the robot's sensor integration and ThingSpeak data pipeline.
-            </p>
-          </div>
-          <div class="team-tag-row">
-            <span class="team-tag">Sensors</span>
-            <span class="team-tag">ThingSpeak</span>
-          </div>
-        </div>
 
-        <div class="team-card" style="--avatar-color: rgb(230, 166, 255); --avatar-glow: rgba(212, 120, 255, 0.5);">
-          <div class="team-avatar">
-            <span class="avatar-letter">M</span>
+          <div
+            class="team-card"
+            style="
+              --avatar-color: rgb(180, 230, 180);
+              --avatar-glow: rgba(180, 238, 180, 0.5);
+            "
+          >
+            <div class="team-avatar">
+              <span class="avatar-letter">L</span>
+            </div>
+            <div class="team-info">
+              <h3 class="team-name">Lara</h3>
+              <span class="team-role">Team Member</span>
+              <p class="team-desc">
+                Handled the hexapod's gait programming and the camera module
+                integration for live image streaming.
+              </p>
+            </div>
+            <div class="team-tag-row">
+              <span class="team-tag">Gait Control</span>
+              <span class="team-tag">Camera</span>
+            </div>
           </div>
-          <div class="team-info">
-            <h3 class="team-name">Maria</h3>
-            <span class="team-role">Team Member</span>
-            <p class="team-desc">
-              Focused on the dashboard interface and user experience, making
-              sure the live data is clear and visually engaging.
-            </p>
-          </div>
-          <div class="team-tag-row">
-            <span class="team-tag">UI/UX</span>
-            <span class="team-tag">Frontend</span>
-          </div>
-        </div>
+        </section>
 
-        <div class="team-card" style="--avatar-color: #a0d2e9; --avatar-glow: rgba(64, 118, 143, 0.5);">
-          <div class="team-avatar">
-            <span class="avatar-letter">Z</span>
+        <!-- Project info -->
+        <section class="card about-project">
+          <div class="card-header">
+            <span class="card-icon"><i data-feather="cpu"></i></span>
+            <h2 class="card-title">The Project</h2>
           </div>
-          <div class="team-info">
-            <h3 class="team-name">Zain</h3>
-            <span class="team-role">Team Member</span>
-            <p class="team-desc">
-              Worked on the Raspberry Pi control software and the robot's
-              wireless communication setup and network configuration.
-            </p>
+          <div class="card-body about-project-body">
+            <div class="project-block">
+              <h3 class="project-block-title">What is SpyderParker?</h3>
+              <p class="project-block-text">
+                SpyderParker is a Freenove hexapod robot running on a Raspberry
+                Pi. It walks on six legs, each with three degrees of freedom,
+                allowing it to move in any direction and navigate around
+                obstacles detected by its ultrasonic distance sensor. An onboard
+                RGB LED indicates its current operating status, and a camera
+                streams what it sees directly to this dashboard.
+              </p>
+            </div>
+            <div class="project-block">
+              <h3 class="project-block-title">How does the IoT side work?</h3>
+              <p class="project-block-text">
+                The robot sends its sensor readings — distance, LED state,
+                battery level, and camera snapshots — to ThingSpeak, a cloud IoT
+                platform. This dashboard polls ThingSpeak every 15 seconds and
+                displays the data in real time, including live graphs of the
+                robot's distance history and battery charge over time.
+              </p>
+            </div>
+            <div class="project-block">
+              <h3 class="project-block-title">Course context</h3>
+              <p class="project-block-text">
+                This project was built for the
+                <em>Internet of Things</em> course in the first year of our
+                programme at
+                <span class="highlight-green">Thomas More Geel</span>. The goal
+                was to connect a physical device to the internet, process and
+                display its data, and build a complete end-to-end IoT system
+                from hardware to cloud.
+              </p>
+            </div>
+            <div class="project-specs">
+              <div class="spec-item">
+                <span class="spec-label">School</span
+                ><span class="spec-val">Thomas More Geel</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Year</span
+                ><span class="spec-val">First Year</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Course</span
+                ><span class="spec-val">Internet of Things</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Robot</span
+                ><span class="spec-val">Freenove Hexapod</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Cloud</span
+                ><span class="spec-val">ThingSpeak</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Controller</span
+                ><span class="spec-val">Raspberry Pi</span>
+              </div>
+            </div>
           </div>
-          <div class="team-tag-row">
-            <span class="team-tag">Raspberry Pi</span>
-            <span class="team-tag">Networking</span>
-          </div>
-        </div>
+        </section>
+      </main>
 
-        <div class="team-card" style="--avatar-color: rgb(180, 230, 180); --avatar-glow: rgba(180, 238, 180, 0.5);">
-          <div class="team-avatar">
-            <span class="avatar-letter">L</span>
-          </div>
-          <div class="team-info">
-            <h3 class="team-name">Lara</h3>
-            <span class="team-role">Team Member</span>
-            <p class="team-desc">
-              Handled the hexapod's gait programming and the camera module
-              integration for live image streaming.
-            </p>
-          </div>
-          <div class="team-tag-row">
-            <span class="team-tag">Gait Control</span>
-            <span class="team-tag">Camera</span>
-          </div>
-        </div>
+      <footer class="site-footer">
+        <span>SpyderParker · Thomas More Geel · IoT Course</span>
+        <span class="footer-dot">·</span>
+        <span id="footerTime"></span>
+      </footer>
+    </div>
 
-      </section>
-
-      <!-- Project info -->
-      <section class="card about-project">
-        <div class="card-header">
-          <span class="card-icon"><i data-feather="cpu"></i></span>
-          <h2 class="card-title">The Project</h2>
-        </div>
-        <div class="card-body about-project-body">
-          <div class="project-block">
-            <h3 class="project-block-title">What is SpyderParker?</h3>
-            <p class="project-block-text">
-              SpyderParker is a Freenove hexapod robot running on a Raspberry Pi.
-              It walks on six legs, each with three degrees of freedom, allowing
-              it to move in any direction and navigate around obstacles detected
-              by its ultrasonic distance sensor. An onboard RGB LED indicates
-              its current operating status, and a camera streams what it sees
-              directly to this dashboard.
-            </p>
-          </div>
-          <div class="project-block">
-            <h3 class="project-block-title">How does the IoT side work?</h3>
-            <p class="project-block-text">
-              The robot sends its sensor readings — distance, LED state, battery
-              level, and camera snapshots — to ThingSpeak, a cloud IoT platform.
-              This dashboard polls ThingSpeak every 15 seconds and displays the
-              data in real time, including live graphs of the robot's distance
-              history and battery charge over time.
-            </p>
-          </div>
-          <div class="project-block">
-            <h3 class="project-block-title">Course context</h3>
-            <p class="project-block-text">
-              This project was built for the <em>Internet of Things</em> course
-              in the first year of our programme at
-              <strong>Thomas More Geel</strong>. The goal was to connect a
-              physical device to the internet, process and display its data, and
-              build a complete end-to-end IoT system from hardware to cloud.
-            </p>
-          </div>
-          <div class="project-specs">
-            <div class="spec-item"><span class="spec-label">School</span><span class="spec-val">Thomas More Geel</span></div>
-            <div class="spec-item"><span class="spec-label">Year</span><span class="spec-val">First Year</span></div>
-            <div class="spec-item"><span class="spec-label">Course</span><span class="spec-val">Internet of Things</span></div>
-            <div class="spec-item"><span class="spec-label">Robot</span><span class="spec-val">Freenove Hexapod</span></div>
-            <div class="spec-item"><span class="spec-label">Cloud</span><span class="spec-val">ThingSpeak</span></div>
-            <div class="spec-item"><span class="spec-label">Controller</span><span class="spec-val">Raspberry Pi</span></div>
-          </div>
-        </div>
-      </section>
-
-    </main>
-
-    <footer class="site-footer">
-      <span>SpyderParker · Thomas More Geel · IoT Course</span>
-      <span class="footer-dot">·</span>
-      <span id="footerTime"></span>
-    </footer>
-
-  </div>
-
-  <script src="https://unpkg.com/feather-icons"></script>
-  <script>
-    feather.replace({ width: '1em', height: '1em', 'stroke-width': 1.5 });
-    function tick() {
-      document.getElementById('footerTime').textContent = new Date().toLocaleString();
-    }
-    tick();
-    setInterval(tick, 1000);
-  </script>
-</body>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script>
+      feather.replace({ width: "1em", height: "1em", "stroke-width": 1.5 });
+      function tick() {
+        document.getElementById("footerTime").textContent =
+          new Date().toLocaleString();
+      }
+      tick();
+      setInterval(tick, 1000);
+    </script>
+  </body>
 </html>
