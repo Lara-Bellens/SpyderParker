@@ -15,7 +15,12 @@
     <header class="site-header">
       <div class="header-inner">
         <div class="logo-block">
-          <span class="logo-icon">🕷</span>
+          <svg class="logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="12" rx="2.5" ry="3"/>
+            <path d="M9.5 10 L5 7 L3 4"/><path d="M9.5 12 L4 12 L2 11"/>
+            <path d="M9.5 14 L5 17 L3 20"/><path d="M14.5 10 L19 7 L21 4"/>
+            <path d="M14.5 12 L20 12 L22 11"/><path d="M14.5 14 L19 17 L21 20"/>
+          </svg>
           <h1 class="site-title">SpyderParker</h1>
         </div>
         <p class="site-subtitle">Freenove Hexapod · Live Dashboard</p>
@@ -23,8 +28,12 @@
     </header>
 
     <nav class="site-nav">
-      <a href="index.html" class="nav-link">📊 Dashboard</a>
-      <a href="about.html" class="nav-link nav-link--active">👥 About Us</a>
+      <a href="index.html" class="nav-link">
+        <i data-feather="layout"></i> Dashboard
+      </a>
+      <a href="about.html" class="nav-link nav-link--active">
+        <i data-feather="users"></i> About Us
+      </a>
     </nav>
 
     <main class="about-page">
@@ -44,14 +53,19 @@
             </p>
           </div>
           <div class="about-hero-badge">
-            <span class="spider-big">🕷</span>
+            <svg class="spider-big-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="12" rx="2.5" ry="3"/>
+              <path d="M9.5 10 L5 7 L3 4"/><path d="M9.5 12 L4 12 L2 11"/>
+              <path d="M9.5 14 L5 17 L3 20"/><path d="M14.5 10 L19 7 L21 4"/>
+              <path d="M14.5 12 L20 12 L22 11"/><path d="M14.5 14 L19 17 L21 20"/>
+            </svg>
             <span class="badge-course">IoT · Thomas More Geel</span>
             <span class="badge-year">First Year · 2024–2025</span>
           </div>
         </div>
       </section>
 
-      <!-- Team cards — avatar vars live on .team-card so border/glow inherit them -->
+      <!-- Team cards -->
       <section class="team-grid">
 
         <div class="team-card" style="--avatar-color: rgb(180, 230, 180); --avatar-glow: rgba(180, 238, 180, 0.5);">
@@ -131,7 +145,7 @@
       <!-- Project info -->
       <section class="card about-project">
         <div class="card-header">
-          <span class="card-icon">🤖</span>
+          <span class="card-icon"><i data-feather="cpu"></i></span>
           <h2 class="card-title">The Project</h2>
         </div>
         <div class="card-body about-project-body">
@@ -187,7 +201,9 @@
 
   </div>
 
+  <script src="https://unpkg.com/feather-icons"></script>
   <script>
+    feather.replace({ width: '1em', height: '1em', 'stroke-width': 1.5 });
     function tick() {
       document.getElementById('footerTime').textContent = new Date().toLocaleString();
     }

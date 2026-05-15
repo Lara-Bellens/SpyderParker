@@ -38,6 +38,12 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { font-size: 16px; }
 
+/* Global heading defaults — weight and green glow baseline */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 400;
+  text-shadow: var(--glow-text-green);
+}
+
 body {
   background-color: var(--dark-bg);
   background-image:
@@ -110,9 +116,12 @@ a:hover { color: var(--neon-pink); text-shadow: var(--glow-text-pink); }
   gap: 0.6rem;
 }
 
-.logo-icon {
-  font-size: 2.2rem;
-  filter: drop-shadow(0 0 8px var(--neon-pink-glow));
+.logo-svg {
+  width: 2rem;
+  height: 2rem;
+  color: var(--neon-light-green);
+  filter: drop-shadow(0 0 6px var(--neon-light-green-glow));
+  flex-shrink: 0;
 }
 
 .site-title {
@@ -170,7 +179,7 @@ a:hover { color: var(--neon-pink); text-shadow: var(--glow-text-pink); }
   gap: 0.4rem;
   padding: 0.6rem 1.5rem;
   border-bottom: 1px solid var(--card-border);
-  margin-bottom: 1.4rem;
+  margin-bottom: 1.8rem;
   position: sticky;
   top: 0;
   z-index: 100;
@@ -214,7 +223,7 @@ a:hover { color: var(--neon-pink); text-shadow: var(--glow-text-pink); }
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: auto auto auto;
-  gap: 1.2rem;
+  gap: 1.8rem;
   flex: 1;
 }
 
@@ -250,7 +259,20 @@ a:hover { color: var(--neon-pink); text-shadow: var(--glow-text-pink); }
   flex-wrap: wrap;
 }
 
-.card-icon { font-size: 1.15rem; }
+.card-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--neon-cyan);
+  opacity: 0.8;
+}
+.card-icon svg { width: 1rem; height: 1rem; }
+
+/* feather icons in nav */
+.nav-link svg { width: 0.9rem; height: 0.9rem; vertical-align: middle; }
+
+/* config banner icon */
+.config-icon-svg { flex-shrink: 0; width: 1rem; height: 1rem; color: var(--neon-pink); }
+.config-close svg { width: 1rem; height: 1rem; }
 
 .card-title {
   font-size: 0.78rem;
@@ -671,7 +693,7 @@ body::after {
 .about-page {
   display: flex;
   flex-direction: column;
-  gap: 2.4rem;
+  gap: 1.8rem;
   flex: 1;
 }
 
@@ -719,10 +741,11 @@ body::after {
   text-align: center;
 }
 
-.spider-big {
-  font-size: 4rem;
-  filter: drop-shadow(0 0 16px var(--neon-pink-glow));
-  line-height: 1;
+.spider-big-svg {
+  width: 4rem;
+  height: 4rem;
+  color: var(--neon-light-green);
+  filter: drop-shadow(0 0 10px var(--neon-light-green-glow));
 }
 
 .badge-course {
@@ -811,24 +834,24 @@ body::after {
 
 .team-tag-row { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; }
 
-/* btn-primary style */
+/* btn-primary style — neon pink */
 .team-tag {
   font-size: 0.68rem;
   font-family: var(--font-main);
   padding: 0.3rem 0.75rem;
   border-radius: 6px;
-  border: 1px solid var(--neon-light-green);
-  color: var(--neon-light-green);
-  text-shadow: var(--glow-text-green);
-  background: rgba(180, 230, 180, 0.08);
-  box-shadow: 0 0 8px rgba(180, 238, 180, 0.15);
+  border: 1px solid var(--neon-pink);
+  color: var(--neon-pink);
+  text-shadow: var(--glow-text-pink);
+  background: rgba(230, 166, 255, 0.07);
+  box-shadow: 0 0 8px rgba(212, 120, 255, 0.15);
   letter-spacing: 0.05em;
   cursor: default;
   transition: background 0.2s, box-shadow 0.2s;
 }
 .team-tag:hover {
-  background: rgba(180, 230, 180, 0.15);
-  box-shadow: 0 0 14px rgba(180, 238, 180, 0.3);
+  background: rgba(230, 166, 255, 0.14);
+  box-shadow: 0 0 14px rgba(212, 120, 255, 0.35);
 }
 
 /* ── Project section ─────────────────────────────────── */
@@ -842,7 +865,7 @@ body::after {
   font-size: 0.82rem;
   font-weight: 400;
   color: var(--neon-pink);
-  text-shadow: var(--glow-text-pink);
+  text-shadow: var(--glow-text-pink) !important;
   letter-spacing: 0.08em;
 }
 

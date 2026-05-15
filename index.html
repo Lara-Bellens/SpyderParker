@@ -9,17 +9,19 @@
 <body>
 
   <div class="bg-overlay"></div>
-
-  <!-- Toast container -->
   <div class="toast-container" id="toastContainer"></div>
 
   <div class="page-wrapper">
 
-    <!-- Header -->
     <header class="site-header">
       <div class="header-inner">
         <div class="logo-block">
-          <span class="logo-icon">🕷</span>
+          <svg class="logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="12" rx="2.5" ry="3"/>
+            <path d="M9.5 10 L5 7 L3 4"/><path d="M9.5 12 L4 12 L2 11"/>
+            <path d="M9.5 14 L5 17 L3 20"/><path d="M14.5 10 L19 7 L21 4"/>
+            <path d="M14.5 12 L20 12 L22 11"/><path d="M14.5 14 L19 17 L21 20"/>
+          </svg>
           <h1 class="site-title">SpyderParker</h1>
         </div>
         <p class="site-subtitle">Freenove Hexapod · Live Dashboard</p>
@@ -30,19 +32,21 @@
       </div>
     </header>
 
-    <!-- Nav -->
     <nav class="site-nav">
-      <a href="index.html" class="nav-link nav-link--active">📊 Dashboard</a>
-      <a href="about.html" class="nav-link">👥 About Us</a>
+      <a href="index.html" class="nav-link nav-link--active">
+        <i data-feather="layout"></i> Dashboard
+      </a>
+      <a href="about.html" class="nav-link">
+        <i data-feather="users"></i> About Us
+      </a>
     </nav>
 
-    <!-- Main dashboard grid -->
     <main class="dashboard">
 
       <!-- Distance card -->
       <section class="card card--distance">
         <div class="card-header">
-          <span class="card-icon">📡</span>
+          <span class="card-icon"><i data-feather="radio"></i></span>
           <h2 class="card-title">Proximity Sensor</h2>
         </div>
         <div class="card-body">
@@ -71,7 +75,7 @@
       <!-- LED card -->
       <section class="card card--led">
         <div class="card-header">
-          <span class="card-icon">💡</span>
+          <span class="card-icon"><i data-feather="zap"></i></span>
           <h2 class="card-title">LED Status</h2>
         </div>
         <div class="card-body">
@@ -90,7 +94,7 @@
       <!-- Camera card -->
       <section class="card card--camera">
         <div class="card-header">
-          <span class="card-icon">📷</span>
+          <span class="card-icon"><i data-feather="camera"></i></span>
           <h2 class="card-title">Camera Feed</h2>
         </div>
         <div class="card-body camera-body">
@@ -113,7 +117,7 @@
       <!-- Robot info card -->
       <section class="card card--info">
         <div class="card-header">
-          <span class="card-icon">🤖</span>
+          <span class="card-icon"><i data-feather="cpu"></i></span>
           <h2 class="card-title">About SpyderParker</h2>
         </div>
         <div class="card-body info-body">
@@ -155,7 +159,7 @@
       <!-- Telemetry graph card -->
       <section class="card card--telemetry">
         <div class="card-header">
-          <span class="card-icon">📈</span>
+          <span class="card-icon"><i data-feather="trending-up"></i></span>
           <h2 class="card-title">Distance History</h2>
           <div class="graph-stats">
             <span class="gstat"><span class="gstat-label">MIN</span><span class="gstat-val" id="statMin">—</span><span class="gstat-unit">cm</span></span>
@@ -173,7 +177,7 @@
       <!-- Battery graph card -->
       <section class="card card--battery">
         <div class="card-header">
-          <span class="card-icon">🔋</span>
+          <span class="card-icon"><i data-feather="battery"></i></span>
           <h2 class="card-title">Battery</h2>
           <span class="battery-pct-badge" id="batteryBadge">—%</span>
         </div>
@@ -190,11 +194,12 @@
 
     </main>
 
-    <!-- Config banner -->
     <div class="config-banner" id="configBanner">
-      <span class="config-icon">⚙️</span>
+      <i data-feather="settings" class="config-icon-svg"></i>
       <span>Configure your ThingSpeak <strong>Channel ID</strong> and <strong>Read API Key</strong> in <code>app.js</code> to stream live data.</span>
-      <button class="config-close" onclick="document.getElementById('configBanner').style.display='none'">✕</button>
+      <button class="config-close" onclick="document.getElementById('configBanner').style.display='none'">
+        <i data-feather="x"></i>
+      </button>
     </div>
 
     <footer class="site-footer">
@@ -205,6 +210,8 @@
 
   </div>
 
+  <script src="https://unpkg.com/feather-icons"></script>
   <script src="app.js"></script>
+  <script>feather.replace({ width: '1em', height: '1em', 'stroke-width': 1.5 });</script>
 </body>
 </html>
