@@ -278,8 +278,10 @@ a:hover { color: var(--neon-pink); text-shadow: var(--glow-text-pink); }
   font-weight: 400;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--neon-cyan);
-  text-shadow: var(--glow-text-cyan);
+  color: var(--neon-pink);
+  text-shadow: var(--neon-pink);
+  filter: drop-shadow(0 0 3px var(--neon-pink-glow));
+  
 }
 
 .card-body {
@@ -738,11 +740,19 @@ body::after {
   align-items: center;
   gap: 0.5rem;
   text-align: center;
+  flex-shrink: 0;
+  min-width: 8rem;
+}
+
+.spider-big {
+  font-size: 6rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 14px var(--neon-light-green-glow));
 }
 
 .spider-big-svg {
-  width: 4rem;
-  height: 4rem;
+  width: 7rem;
+  height: 7rem;
   color: var(--neon-light-green);
   filter: drop-shadow(0 0 10px var(--neon-light-green-glow));
 }
@@ -863,9 +873,9 @@ body::after {
 .project-block-title {
   font-size: 0.82rem;
   font-weight: 400;
-  color: var(--neon-pink);
-  text-shadow: var(--glow-text-pink) !important;
-  filter: drop-shadow(0px 0px 3px var(--neon-pink-glow));
+  color: var(--neon-cyan);
+  text-shadow: var(--neon-cyan-glow) !important;
+  filter: drop-shadow(0px 0px 3px var(--neon-cyan-glow));
   box-shadow: none !important;
   letter-spacing: 0.08em;
 }
