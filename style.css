@@ -3,9 +3,15 @@
    ===================================================== */
 
 /* ── Variables ───────────────────────────────────────── */
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Michroma&display=swap');
+
 :root {
-  --neon-light-green:      rgb(180, 230, 180);
+  --neon-green: #0f0;
+  --neon-green-glow: rgba(0, 255, 0, 0.7);
+  --neon-light-green: rgb(180, 230, 180);
   --neon-light-green-glow: rgba(180, 238, 180, 0.7);
+
 
   --neon-pink:             rgb(230, 166, 255);
   --neon-pink-glow:        rgba(212, 120, 255, 0.7);
@@ -21,7 +27,7 @@
   --text-secondary:var(--neon-cyan);
   --text-accent:   var(--neon-pink);
 
-  --font-main: 'Courier New', Courier, monospace;
+  --font-main: 'Michroma', Courier, monospace;
 
   --glow-text-green: 0px 0px 3px var(--neon-light-green-glow);
   --glow-text-pink:  0px 0px 3px var(--neon-pink-glow);
@@ -33,12 +39,18 @@
 html { font-size: 16px; }
 
 body {
-  font-family: var(--font-main);
-  background-color: var(--bg-dark);
+  background-color: var(--dark-bg);
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.6)),
+    url('/bgbox.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
   color: var(--text-primary);
+  font-family: 'Michroma', sans-serif;
+  font-size: 1.15rem;
+  margin: 0;
   min-height: 100vh;
-  overflow-x: hidden;
-  position: relative;
 }
 
 /* ── Background image ────────────────────────────────── */
@@ -215,17 +227,19 @@ a:hover { color: var(--neon-pink); text-shadow: var(--glow-text-pink); }
 
 /* ── Card Base ───────────────────────────────────────── */
 .card {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
+  background: rgba(0,255,0,0.05);
+  border: 2px solid var(--neon-light-green);
+   box-shadow: 0 0 20px rgba(0,255,0,0.8);
   border-radius: 10px;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  transition: border-color 0.3s;
+  transition: 0.3s;
 }
-.card:hover { border-color: rgba(160,210,233,0.38); }
+.card:hover {   box-shadow: 0 0 30px rgba(0,255,0,0.8);
+            transform: translateY(-5px)}
 
 .card-header {
   display: flex;
@@ -240,7 +254,7 @@ a:hover { color: var(--neon-pink); text-shadow: var(--glow-text-pink); }
 
 .card-title {
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--neon-cyan);
@@ -657,7 +671,7 @@ body::after {
 .about-page {
   display: flex;
   flex-direction: column;
-  gap: 1.4rem;
+  gap: 2.4rem;
   flex: 1;
 }
 
@@ -673,7 +687,7 @@ body::after {
 
 .about-hero-title {
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 400;
   color: var(--neon-light-green);
   text-shadow: var(--glow-text-green);
   letter-spacing: 0.1em;
@@ -689,12 +703,12 @@ body::after {
 .highlight-green {
   color: var(--neon-light-green);
   text-shadow: var(--glow-text-green);
-  font-weight: 700;
+  font-weight: 400;
 }
 .highlight-pink {
   color: var(--neon-pink);
   text-shadow: var(--glow-text-pink);
-  font-weight: 700;
+  font-weight: 400;
 }
 
 .about-hero-badge {
@@ -731,30 +745,31 @@ body::after {
 .team-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1.1rem;
+  gap: 1.8rem;
 }
 
 .team-card {
   background: var(--card-bg);
-  border: 1px solid var(--card-border);
+  border: 1px solid var(--avatar-color, var(--card-border));
+  box-shadow: 0 0 16px var(--avatar-glow, transparent);
   border-radius: 10px;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  padding: 1.4rem 1.1rem 1rem;
+  padding: 1.8rem 1.2rem 1.3rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.8rem;
+  gap: 1rem;
   text-align: center;
-  transition: border-color 0.3s, transform 0.25s;
+  transition: box-shadow 0.3s, transform 0.25s;
 }
 .team-card:hover {
-  border-color: rgba(160,210,233,0.4);
-  transform: translateY(-3px);
+  box-shadow: 0 0 28px var(--avatar-glow, rgba(160,210,233,0.3));
+  transform: translateY(-4px);
 }
 
 .team-avatar {
-  width: 72px; height: 72px;
+  width: 76px; height: 76px;
   border-radius: 50%;
   border: 2px solid var(--avatar-color, var(--neon-cyan));
   box-shadow: 0 0 14px var(--avatar-glow, rgba(160,210,233,0.3));
@@ -766,7 +781,7 @@ body::after {
 }
 
 .avatar-letter {
-  font-size: 1.8rem;
+  font-size: 1.5rem;
   font-weight: 700;
   color: var(--avatar-color, var(--neon-cyan));
   text-shadow: 0px 0px 3px var(--avatar-glow, rgba(160,210,233,0.5));
@@ -774,7 +789,7 @@ body::after {
 
 .team-name {
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 400;
   color: var(--neon-light-green);
   text-shadow: var(--glow-text-green);
 }
@@ -786,24 +801,34 @@ body::after {
   color: rgba(160,210,233,0.5);
 }
 
-.team-info { display: flex; flex-direction: column; gap: 0.2rem; }
+.team-info { display: flex; flex-direction: column; gap: 0.25rem; }
 
 .team-desc {
   font-size: 0.77rem;
-  line-height: 1.6;
+  line-height: 1.65;
   color: rgba(180,230,180,0.6);
 }
 
-.team-tag-row { display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: center; }
+.team-tag-row { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; }
 
+/* btn-primary style */
 .team-tag {
-  font-size: 0.65rem;
-  padding: 0.15rem 0.55rem;
-  border-radius: 4px;
-  border: 1px solid rgba(160,210,233,0.25);
-  color: var(--neon-cyan);
-  text-shadow: var(--glow-text-cyan);
-  background: rgba(160,210,233,0.06);
+  font-size: 0.68rem;
+  font-family: var(--font-main);
+  padding: 0.3rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--neon-light-green);
+  color: var(--neon-light-green);
+  text-shadow: var(--glow-text-green);
+  background: rgba(180, 230, 180, 0.08);
+  box-shadow: 0 0 8px rgba(180, 238, 180, 0.15);
+  letter-spacing: 0.05em;
+  cursor: default;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.team-tag:hover {
+  background: rgba(180, 230, 180, 0.15);
+  box-shadow: 0 0 14px rgba(180, 238, 180, 0.3);
 }
 
 /* ── Project section ─────────────────────────────────── */
@@ -815,7 +840,7 @@ body::after {
 
 .project-block-title {
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 400;
   color: var(--neon-pink);
   text-shadow: var(--glow-text-pink);
   letter-spacing: 0.08em;
@@ -882,4 +907,274 @@ body::after {
   .team-grid { grid-template-columns: 1fr; }
   .project-specs { grid-template-columns: 1fr 1fr; }
   .about-hero-body { flex-direction: column; }
+}
+
+/* Glitchy Headers */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Black Ops One', cursive;
+    text-transform: uppercase;
+    position: relative;
+    display: inline-block;
+    color: var(--neon-light-green);
+    filter: drop-shadow(0px 0px 20px var(--neon-green));
+  }
+
+  .glitch-h1 {
+    text-shadow:
+      2px 0 var(--neon-light-green-glow),
+      -2px 0 var(--neon-light-green-glow);
+    animation: glitch 2s infinite linear alternate-reverse;
+
+  }
+
+  @keyframes glitch {
+    0% {
+      text-shadow: 2px 0 var(--neon-green-glow), -2px 0 var(--neon-light-green-glow);
+      transform: translate(0);
+    }
+
+    20% {
+      text-shadow: -2px 0 var(--neon-green-glow), 2px 0 var(--neon-light-green-glow);
+      transform: translate(-1px, 1px);
+    }
+
+    40% {
+      text-shadow: 2px 0 var(--neon-light-green-glow), -2px 0 var(--neon-light-green-glow);
+      transform: translate(1px, -1px);
+    }
+
+    60% {
+      text-shadow: -2px 0 var(--neon-light-green-glow), 2px 0 var(--neon-light-green-glow);
+      transform: translate(-1px, -2px);
+    }
+
+    80% {
+      text-shadow: 2px 0 var(--neon-light-green-glow), -2px 0 var(--neon-light-green-glow);
+      transform: translate(1px, 1px);
+    }
+
+    100% {
+      text-shadow: -2px 0 var(--neon-green-glow), 2px 0 var(--neon-light-green-glow);
+      transform: translate(0);
+    }
+  }
+
+  .glitch-h1::before,
+  .glitch-h1::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.8;
+  }
+
+  .glitch-h1::before {
+    left: 2px;
+    text-shadow: -2px 0 var(--neon-red);
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim-2 3s infinite linear alternate-reverse;
+  }
+
+  .glitch-h1::after {
+    left: -2px;
+    text-shadow: -2px 0 var(--neon-green);
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim 2.5s infinite linear alternate-reverse;
+  }
+
+  @keyframes glitch-anim {
+    0% {
+      clip: rect(10px, 9999px, 30px, 0);
+    }
+
+    20% {
+      clip: rect(50px, 9999px, 80px, 0);
+    }
+
+    40% {
+      clip: rect(30px, 9999px, 100px, 0);
+    }
+
+    60% {
+      clip: rect(80px, 9999px, 20px, 0);
+    }
+
+    80% {
+      clip: rect(20px, 9999px, 90px, 0);
+    }
+
+    100% {
+      clip: rect(60px, 9999px, 50px, 0);
+    }
+  }
+
+  @keyframes glitch-anim-2 {
+    0% {
+      clip: rect(65px, 9999px, 100px, 0);
+    }
+
+    20% {
+      clip: rect(10px, 9999px, 50px, 0);
+    }
+
+    40% {
+      clip: rect(90px, 9999px, 20px, 0);
+    }
+
+    60% {
+      clip: rect(30px, 9999px, 80px, 0);
+    }
+
+    80% {
+      clip: rect(80px, 9999px, 10px, 0);
+    }
+
+    100% {
+      clip: rect(40px, 9999px, 60px, 0);
+    }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--darker-bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--neon-green);
+    border-radius: 3px;
+  }
+}
+
+/* ── Neon Buttons ───────────────────────────────────── */
+.neon-btn {
+  background: transparent !important;
+  color: var(--neon-light-green) !important;
+  border: 3px solid var(--neon-light-green) !important;
+  box-shadow: 0 0 20px var(--neon-green-glow), inset 0 0 10px var(--neon-green-glow) !important;
+  text-transform: uppercase;
+  font-weight: bold;
+  letter-spacing: 2px;
+  position: relative;
+  overflow: hidden;
+  transition: 0.5s;
+  text-shadow: 0 0 5px var(--neon-green);
+
+}
+
+.neon-btn:hover {
+  border-color: var(--neon-light-green) !important;
+  color: var(--neon-light-green) !important;
+  box-shadow: 0 0 20px var(--neon-green-glow), 0 0 40px var(--neon-green-glow) !important;
+  font-weight: 900;
+  text-shadow: 0 0 10px var(--neon-green-glow) !important;
+}
+
+.neon-btn-alt {
+  background: transparent !important;
+  color: var(--neon-pink) !important;
+  border: 3px solid var(--neon-pink) !important;
+  box-shadow: 0 0 20px var(--neon-pink-glow), inset 0 0 10px var(--neon-pink-glow) !important;
+  text-transform: uppercase;
+  font-weight: bold;
+  letter-spacing: 2px;
+  position: relative;
+  overflow: hidden;
+  transition: 0.5s;
+  text-shadow: 0 0 5px var(--neon-pink);
+  margin: 0 5px;
+
+}
+
+.neon-btn-alt:hover {
+  border-color: var(--neon-pink) !important;
+  color: var(--neon-pink) !important;
+  box-shadow: 0 0 20px var(--neon-pink-glow), 0 0 40px var(--neon-pink-glow) !important;
+  font-weight: 900;
+  text-shadow: 0 0 10px var(--neon-pink-glow) !important;
+}
+
+.tertiary-btn {
+  box-shadow: 0 0 20px var(--neon-cyan-glow), inset 0 0 20px var(--neon-cyan-glow) !important;
+  text-transform: uppercase;
+  font-weight: bold;
+  letter-spacing: 2px;
+  overflow: hidden;
+  transition: 0.5s;
+  text-shadow: 0 0 5px var(--neon-cyan-glow);
+  margin: 0 5px;
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+}
+
+/* Override existing button styles from index.css to map to neon if needed */
+.btn-primary {
+  background: transparent !important;
+  color: var(--neon-pink) !important;
+  border: 2px solid var(--neon-pink) !important;
+  box-shadow: 0 0 10px var(--neon-pink-glow), inset 0 0 10px var(--neon-pink-glow) !important;
+  position: relative;
+  overflow: hidden;
+  text-shadow: 0 0 3px var(--neon-pink);
+  transition: 0.65s;
+
+}
+
+.btn-secondary {
+  background: transparent !important;
+  color: var(--neon-pink) !important;
+  border: 2px solid var(--neon-pink) !important;
+  box-shadow: 0 0 10px var(--neon-pink-glow), inset 0 0 10px var(--neon-pink-glow) !important;
+  text-transform: uppercase;
+  font-weight: bold;
+  letter-spacing: 2px;
+  position: relative;
+  overflow: hidden;
+  transition: 0.65s;
+  text-shadow: 0 0 5px var(--neon-pink);
+}
+
+.btn-secondary:hover {
+  box-shadow: 0 0 20px var(--neon-pink-glow), 0 0 40px var(--neon-pink-glow) !important;
+
+}
+
+/* ── Inputs ─────────────────────────────────────── */
+.input-field {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.8) !important;
+  border: 1px solid var(--neon-green-glow) !important;
+  border-radius: 4px !important;
+  padding: 0.75rem 1rem;
+  color: var(--neon-green-glow) !important;
+  font-family: 'Courier New', Courier, monospace;
+  transition: all 0.2s ease;
+}
+
+.input-field::placeholder {
+  color: rgba(0, 255, 0, 0.3) !important;
+}
+
+.input-field:focus {
+  outline: none;
+  box-shadow: 0 0 15px var(--neon-green-glow) !important;
+}
+
+/* ── Glass Panel ───────────────────────────────── */
+.glass-panel {
+  background: #04161f77 !important;
+  backdrop-filter: blur(5px);
+  border: 1px solid var(--neon-green);
+  box-shadow: 0 0 15px var(--neon-green-glow);
+  border-radius: 4px;
 }
