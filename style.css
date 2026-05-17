@@ -229,9 +229,9 @@ a:hover { color: var(--neon-pink); text-shadow: var(--glow-text-pink); }
 .card--distance  { grid-column: 1;     grid-row: 1; }
 .card--led       { grid-column: 2;     grid-row: 1; }
 .card--camera    { grid-column: 3;     grid-row: 1 / 3; }
-.card--info      { grid-column: 1 / 3; grid-row: 2; }
-.card--telemetry { grid-column: 1 / 3; grid-row: 3; }
-.card--battery   { grid-column: 3;     grid-row: 3; }
+.card--telemetry { grid-column: 1 / 3; grid-row: 2; }
+.card--battery   { grid-column: 1 / 4; grid-row: 3; }
+.card--info      { grid-column: 1 / 4; grid-row: 4; }
 
 /* ── Card Base ───────────────────────────────────────── */
 .card {
@@ -920,9 +920,9 @@ body::after {
   .card--distance  { grid-column: 1; grid-row: 1; }
   .card--led       { grid-column: 2; grid-row: 1; }
   .card--camera    { grid-column: 1 / 3; grid-row: 2; }
-  .card--info      { grid-column: 1 / 3; grid-row: 3; }
-  .card--telemetry { grid-column: 1;     grid-row: 4; }
-  .card--battery   { grid-column: 2;     grid-row: 4; }
+  .card--telemetry { grid-column: 1;     grid-row: 3; }
+  .card--battery   { grid-column: 2;     grid-row: 3; }
+  .card--info      { grid-column: 1 / 3; grid-row: 4; }
   .team-grid { grid-template-columns: repeat(2, 1fr); }
 }
 

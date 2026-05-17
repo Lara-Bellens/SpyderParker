@@ -36,11 +36,11 @@
    ===================================================== */
 
 const THINGSPEAK = {
-  CHANNEL_ID:       'YOUR_CHANNEL_ID',
-  API_KEY:          'YOUR_READ_API_KEY',
-  FIELD_DISTANCE:   1,
-  FIELD_LED:        2,
-  FIELD_BATTERY:    3,
+  CHANNEL_ID:       '3385602',
+  API_KEY:          '4ROL5J1O8FGQ5U5O',
+  FIELD_DISTANCE:   3,
+  FIELD_LED:        1,
+  FIELD_BATTERY:    2,
   FIELD_CAM_STATUS: 4   // field that receives 1 (active) or 0 (inactive)
 };
 
@@ -68,11 +68,12 @@ const LED_COLOR_MAP = {
 
 // ── State ────────────────────────────────────────────
 const state = {
-  distances:        [],  // { value, time }
-  batteries:        [],  // { value, time }
-  lastBatteryPct:   null,
-  shutoffToastShown: false,
-  configured:       false
+  distances:          [],    // { value, time }
+  batteries:          [],    // { value, time }
+  lastBatteryPct:     null,
+  shutoffToastShown:  false,
+  configured:         false,
+  lastFeedTimestamp:  null   // ISO string of last ThingSpeak created_at
 };
 
 // ── DOM refs ─────────────────────────────────────────
@@ -145,6 +146,16 @@ function buildPalette() {
   });
 }
 
+// ── LED helpers ───────────────────────────────────────
+// Returns true if the hex colour is too dark to read text against
+function isTooDark(hex) {
+  const h = hex.replace('#', '');
+  const r = parseInt(h.slice(0,2), 16);
+  const g = parseInt(h.slice(2,4), 16);
+  const b = parseInt(h.slice(4,6), 16);
+  return (0.299*r + 0.587*g + 0.114*b) < 50;
+}
+
 // ── Update LED ────────────────────────────────────────
 function updateLED(raw) {
   el.ledRaw.textContent = raw || '—';
@@ -160,11 +171,18 @@ function updateLED(raw) {
     hex = '#888888'; name = raw;
   }
   el.ledOrb.style.background = hex;
-  el.ledOrb.style.boxShadow  = `0 0 18px ${hex}, 0 0 40px ${hex}44`;
+  el.ledOrb.style.boxShadow  = hex === '#111111' || isTooDark(hex)
+    ? '0 0 8px rgba(255,255,255,0.08)'
+    : `0 0 18px ${hex}, 0 0 40px ${hex}44`;
+
+  // Use a visible fallback colour for text when the LED colour is near-black
+  const textColor = isTooDark(hex) ? 'rgba(180,210,230,0.7)' : hex;
+  const textShadow = isTooDark(hex) ? 'none' : `0px 0px 3px ${hex}aa`;
   el.ledColorName.textContent = name;
-  el.ledColorName.style.color = hex;
-  el.ledColorName.style.textShadow = `0px 0px 3px ${hex}aa`;
+  el.ledColorName.style.color = textColor;
+  el.ledColorName.style.textShadow = textShadow;
   el.ledHex.textContent = hex.toUpperCase();
+  el.ledHex.style.color = textColor;
   document.querySelectorAll('.palette-swatch').forEach((sw, i) => {
     sw.classList.toggle('active', Object.keys(LED_COLOR_MAP)[i] === key);
   });
@@ -602,12 +620,20 @@ async function fetchLatest() {
     const fBat  = `field${THINGSPEAK.FIELD_BATTERY}`;
     const fCam  = `field${THINGSPEAK.FIELD_CAM_STATUS}`;
 
-    updateDistance(data[fDist], data.created_at);
+    const isNew = data.created_at !== state.lastFeedTimestamp;
+
+    if (isNew) {
+      // Fresh data point — update history and graphs
+      state.lastFeedTimestamp = data.created_at;
+      updateDistance(data[fDist], data.created_at);
+      updateBattery(data[fBat], data.created_at);
+    }
+
+    // LED and camera always reflect the latest known state
     updateLED(data[fLed]);
-    updateBattery(data[fBat], data.created_at);
     updateCamera(data[fCam] !== undefined ? Number(data[fCam]) : null, data.created_at);
 
-    setStatus(true, 'Live');
+    setStatus(true, isNew ? 'Live' : 'No new data');
   } catch(err) {
     console.error('ThingSpeak fetch failed:', err);
     setStatus(false, 'Error');
