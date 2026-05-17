@@ -12,27 +12,23 @@
       - FIELD_BATTERY    : battery percentage (0–100)
       - FIELD_CAM_STATUS : camera on/off — robot sends 1 (active) or 0 (inactive)
 
-   CAMERA STREAM (live video):
-   ThingSpeak cannot carry video — it only stores the 0/1 status above.
-   The actual live stream comes directly from the Raspberry Pi over your
-   local Wi-Fi network. To enable it:
+   CAMERA STREAM (live video — dynamic IP via ThingSpeak status field):
+   Because the Pi's IP address can change, the recommended approach is to
+   have the Pi publish its own stream URL inside the ThingSpeak status field
+   alongside the other sensor data. The dashboard then reads that URL
+   automatically on every poll — no manual config needed when the IP changes.
 
-     Step 1 — On the Raspberry Pi, install and start mjpeg-streamer:
-       sudo apt install mjpeg-streamer
-       mjpeg_streamer -i "input_raspicam.so -x 640 -y 360 -fps 15" \
-                      -o "output_http.so -p 8080 -w /usr/share/mjpeg-streamer/www"
-       (Or use any other streaming tool — libcamera-vid, Flask+picamera2, etc.)
+   On the Raspberry Pi, send a status string like:
+     "Stream:http://192.168.1.123:8000/?action=stream"
+   or combined with other values:
+     "LED:00ff00|Stream:http://192.168.1.123:8000/?action=stream"
 
-     Step 2 — Find your Pi's local IP address:
-       hostname -I
+   The dashboard parses the "Stream:" segment from data.status on every
+   ThingSpeak response and uses it as the live camera src automatically.
 
-     Step 3 — Paste the stream URL below, e.g.:
-       CAMERA_STREAM_URL: 'http://192.168.1.42:8080/?action=stream'
-
-   When FIELD_CAM_STATUS = 1, the dashboard switches the camera card to show
-   the live stream. When 0, it shows the "No Feed" placeholder.
-   CAMERA_STREAM_URL is only used on your local network — it won't work
-   on the public internet without port-forwarding or a tunnel.
+   FALLBACK — static URL (optional):
+   If you prefer a fixed address or the Pi doesn't send a status field,
+   set CAMERA_STREAM_URL below. The status-field URL always takes priority.
    ===================================================== */
 
 const THINGSPEAK = {
@@ -44,9 +40,8 @@ const THINGSPEAK = {
   FIELD_CAM_STATUS: 4   // field that receives 1 (active) or 0 (inactive)
 };
 
-// Direct URL to your Raspberry Pi camera stream (local network only).
-// Example: 'http://192.168.1.42:8080/?action=stream'
-// Set to null to disable the live stream and always show the placeholder.
+// Optional static fallback stream URL (used only if the Pi doesn't send one
+// via the ThingSpeak status field). Example: 'http://192.168.1.42:8080/?action=stream'
 const CAMERA_STREAM_URL = null;
 
 const REFRESH_INTERVAL_MS  = 15000;
@@ -73,7 +68,8 @@ const state = {
   lastBatteryPct:     null,
   shutoffToastShown:  false,
   configured:         false,
-  lastFeedTimestamp:  null   // ISO string of last ThingSpeak created_at
+  lastFeedTimestamp:  null,  // ISO string of last ThingSpeak created_at
+  dynamicStreamUrl:   null   // stream URL parsed from ThingSpeak status field
 };
 
 // ── DOM refs ─────────────────────────────────────────
@@ -244,17 +240,20 @@ function updateBattery(pct, timeStr) {
 // status: 1 = camera active on robot, 0 = inactive, null = unknown
 function updateCamera(status, time) {
   const isActive = status === 1 || status === '1';
-  if (isActive && CAMERA_STREAM_URL) {
+  // Dynamic URL from ThingSpeak status field takes priority over static fallback
+  const streamUrl = state.dynamicStreamUrl || CAMERA_STREAM_URL;
+
+  if (isActive && streamUrl) {
     // Live stream from Pi — browsers display MJPEG natively in <img>
-    if (el.cameraImg.src !== CAMERA_STREAM_URL) {
-      el.cameraImg.src = CAMERA_STREAM_URL;
+    if (el.cameraImg.src !== streamUrl) {
+      el.cameraImg.src = streamUrl;
     }
     el.cameraTime.textContent = formatTime(time);
     el.cameraBadge.textContent = 'LIVE';
     el.cameraBadge.classList.remove('offline');
-  } else if (isActive && !CAMERA_STREAM_URL) {
-    // Robot reports camera on but no stream URL configured
-    el.cameraImg.src = 'https://placehold.co/640x360/0b2531/a0d2e9?text=Set+CAMERA_STREAM_URL';
+  } else if (isActive && !streamUrl) {
+    // Robot reports camera on but no stream URL received yet
+    el.cameraImg.src = 'https://placehold.co/640x360/0b2531/a0d2e9?text=Awaiting+Stream+URL';
     el.cameraTime.textContent = formatTime(time);
     el.cameraBadge.textContent = 'ACTIVE';
     el.cameraBadge.classList.remove('offline');
@@ -619,6 +618,14 @@ async function fetchLatest() {
     const fLed  = `field${THINGSPEAK.FIELD_LED}`;
     const fBat  = `field${THINGSPEAK.FIELD_BATTERY}`;
     const fCam  = `field${THINGSPEAK.FIELD_CAM_STATUS}`;
+
+    // Parse dynamic stream URL from ThingSpeak status field
+    // Pi sends e.g. "Stream:http://192.168.1.x:8080/?action=stream"
+    // or "LED:00ff00|Stream:http://192.168.1.x:8080/?action=stream"
+    if (data.status && data.status.includes('Stream:')) {
+      const streamPart = data.status.split('|').find(p => p.startsWith('Stream:'));
+      if (streamPart) state.dynamicStreamUrl = streamPart.slice('Stream:'.length).trim();
+    }
 
     const isNew = data.created_at !== state.lastFeedTimestamp;
 
