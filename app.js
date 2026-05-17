@@ -6,21 +6,48 @@
    1. Open ThingSpeak (https://thingspeak.com)
    2. Find your channel and copy the Channel ID and Read API Key
    3. Fill in CHANNEL_ID and API_KEY below
-   4. Set the field numbers to match your ThingSpeak channel:
-      - FIELD_DISTANCE : ultrasonic sensor reading (in cm)
-      - FIELD_LED      : LED color as a string or hex value
-      - FIELD_BATTERY  : battery percentage (0–100)
-      - FIELD_CAM_URL  : direct URL to latest camera image (or leave null)
+   4. Set each FIELD_* number to match your ThingSpeak channel fields:
+      - FIELD_DISTANCE   : ultrasonic sensor reading (in cm)
+      - FIELD_LED        : LED color as a string (e.g. "red", "cyan")
+      - FIELD_BATTERY    : battery percentage (0–100)
+      - FIELD_CAM_STATUS : camera on/off — robot sends 1 (active) or 0 (inactive)
+
+   CAMERA STREAM (live video):
+   ThingSpeak cannot carry video — it only stores the 0/1 status above.
+   The actual live stream comes directly from the Raspberry Pi over your
+   local Wi-Fi network. To enable it:
+
+     Step 1 — On the Raspberry Pi, install and start mjpeg-streamer:
+       sudo apt install mjpeg-streamer
+       mjpeg_streamer -i "input_raspicam.so -x 640 -y 360 -fps 15" \
+                      -o "output_http.so -p 8080 -w /usr/share/mjpeg-streamer/www"
+       (Or use any other streaming tool — libcamera-vid, Flask+picamera2, etc.)
+
+     Step 2 — Find your Pi's local IP address:
+       hostname -I
+
+     Step 3 — Paste the stream URL below, e.g.:
+       CAMERA_STREAM_URL: 'http://192.168.1.42:8080/?action=stream'
+
+   When FIELD_CAM_STATUS = 1, the dashboard switches the camera card to show
+   the live stream. When 0, it shows the "No Feed" placeholder.
+   CAMERA_STREAM_URL is only used on your local network — it won't work
+   on the public internet without port-forwarding or a tunnel.
    ===================================================== */
 
 const THINGSPEAK = {
-  CHANNEL_ID:     'YOUR_CHANNEL_ID',
-  API_KEY:        'YOUR_READ_API_KEY',
-  FIELD_DISTANCE: 1,
-  FIELD_LED:      2,
-  FIELD_BATTERY:  3,
-  FIELD_CAM_URL:  null
+  CHANNEL_ID:       'YOUR_CHANNEL_ID',
+  API_KEY:          'YOUR_READ_API_KEY',
+  FIELD_DISTANCE:   1,
+  FIELD_LED:        2,
+  FIELD_BATTERY:    3,
+  FIELD_CAM_STATUS: 4   // field that receives 1 (active) or 0 (inactive)
 };
+
+// Direct URL to your Raspberry Pi camera stream (local network only).
+// Example: 'http://192.168.1.42:8080/?action=stream'
+// Set to null to disable the live stream and always show the placeholder.
+const CAMERA_STREAM_URL = null;
 
 const REFRESH_INTERVAL_MS  = 15000;
 const MAX_DISTANCE_CM      = 100;
@@ -196,13 +223,26 @@ function updateBattery(pct, timeStr) {
 }
 
 // ── Update camera ─────────────────────────────────────
-function updateCamera(url, time) {
-  if (url) {
-    el.cameraImg.src = url;
+// status: 1 = camera active on robot, 0 = inactive, null = unknown
+function updateCamera(status, time) {
+  const isActive = status === 1 || status === '1';
+  if (isActive && CAMERA_STREAM_URL) {
+    // Live stream from Pi — browsers display MJPEG natively in <img>
+    if (el.cameraImg.src !== CAMERA_STREAM_URL) {
+      el.cameraImg.src = CAMERA_STREAM_URL;
+    }
     el.cameraTime.textContent = formatTime(time);
     el.cameraBadge.textContent = 'LIVE';
     el.cameraBadge.classList.remove('offline');
+  } else if (isActive && !CAMERA_STREAM_URL) {
+    // Robot reports camera on but no stream URL configured
+    el.cameraImg.src = 'https://placehold.co/640x360/0b2531/a0d2e9?text=Set+CAMERA_STREAM_URL';
+    el.cameraTime.textContent = formatTime(time);
+    el.cameraBadge.textContent = 'ACTIVE';
+    el.cameraBadge.classList.remove('offline');
   } else {
+    // Camera off or unknown
+    el.cameraImg.src = 'https://placehold.co/640x360/0b2531/a0d2e9?text=No+Feed';
     el.cameraTime.textContent = '—';
     el.cameraBadge.textContent = 'NO FEED';
     el.cameraBadge.classList.add('offline');
@@ -560,12 +600,12 @@ async function fetchLatest() {
     const fDist = `field${THINGSPEAK.FIELD_DISTANCE}`;
     const fLed  = `field${THINGSPEAK.FIELD_LED}`;
     const fBat  = `field${THINGSPEAK.FIELD_BATTERY}`;
-    const fCam  = THINGSPEAK.FIELD_CAM_URL ? `field${THINGSPEAK.FIELD_CAM_URL}` : null;
+    const fCam  = `field${THINGSPEAK.FIELD_CAM_STATUS}`;
 
     updateDistance(data[fDist], data.created_at);
     updateLED(data[fLed]);
     updateBattery(data[fBat], data.created_at);
-    updateCamera(fCam ? data[fCam] : null, data.created_at);
+    updateCamera(data[fCam] !== undefined ? Number(data[fCam]) : null, data.created_at);
 
     setStatus(true, 'Live');
   } catch(err) {
@@ -601,7 +641,7 @@ function loadDemoData() {
   const lastBat = state.batteries[state.batteries.length - 1];
   updateBattery(lastBat.value, lastBat.time);
 
-  updateCamera(null, null);
+  updateCamera(0, null);
 
   // update stat counts
   const vals = state.distances.map(d => d.value);
